@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misheel - Түүх</title>
+    <link rel="stylesheet" href="misheel.css">
+</head>
+<body>
+    <div id="misheel-story-screen">
+        <img id="misheelRoomBg" alt="Misheel Room">
+
+        <div id="misheel-dialogue-box" class="misheel-dialogue-box">
+            <div id="misheel-speaker" class="misheel-speaker"></div>
+            <p id="misheel-text" class="misheel-text"></p>
+            <button type="button" id="misheelNextLineBtn" class="misheel-btn">
+                Дараагийн үг →
+            </button>
+        </div>
+
+        <div id="misheel-xo-wrapper" class="misheel-xo-wrapper hidden">
+            <iframe
+                id="xoFrame"
+                src="../../games/xo/xo.html"
+                title="X O Тоглоом"
+                class="xo-iframe"
+            ></iframe>
+        </div>
+    </div>
+
+    <script src="misheel.js"></script>
+</body>
+</html>

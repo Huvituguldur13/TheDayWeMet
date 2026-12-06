@@ -1,0 +1,84 @@
+```html
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Day We Met - X-O</title>
+
+    <link rel="stylesheet" href="xo.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="game-header">
+            <p class="small-title">THE DAY WE MET</p>
+            <h1>X - O GAME</h1>
+            <p class="subtitle">A little memory between us</p>
+        </header>
+
+        <section class="players">
+
+            <div class="player active" id="misheelPlayer">
+                <span class="player-symbol">X</span>
+                <span>Misheel</span>
+            </div>
+
+            <div class="player" id="doctorPlayer">
+                <span class="player-symbol">O</span>
+                <span>Doctor</span>
+            </div>
+
+        </section>
+
+        <div class="turn-message" id="turnMessage">
+            Misheel-ийн ээлж!
+        </div>
+
+        <section class="board" id="board">
+
+            <button class="cell" data-index="0"></button>
+            <button class="cell" data-index="1"></button>
+            <button class="cell" data-index="2"></button>
+
+            <button class="cell" data-index="3"></button>
+            <button class="cell" data-index="4"></button>
+            <button class="cell" data-index="5"></button>
+
+            <button class="cell" data-index="6"></button>
+            <button class="cell" data-index="7"></button>
+            <button class="cell" data-index="8"></button>
+
+        </section>
+
+        <div class="game-result hidden" id="gameResult">
+
+            <h2 id="resultTitle">YOU WIN!</h2>
+
+            <p id="resultMessage"></p>
+
+            <button id="restartButton">
+                Дахин тоглох
+            </button>
+
+            <button id="continueButton">
+                Үргэлжлүүлэх →
+            </button>
+
+        </div>
+
+        <footer>
+            <p>Made with memories ♡</p>
+        </footer>
+
+    </main>
+
+    <script src="xo.js"></script>
+
+</body>
+</html>
+```

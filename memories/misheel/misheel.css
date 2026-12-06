@@ -1,0 +1,86 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #misheel-story-screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #111;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#misheelRoomBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.misheel-dialogue-box {
+    position: absolute;
+    z-index: 5;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 720px);
+    padding: 18px 22px;
+    background: rgba(18, 16, 34, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.misheel-dialogue-box:hover {
+    border-color: #9bcaff;
+    background: rgba(24, 22, 46, 0.96);
+}
+
+.misheel-speaker {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd1e7;
+    margin-bottom: 8px;
+}
+
+.misheel-text {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.misheel-click-hint {
+    font-size: 12px;
+    color: #9bcaff;
+    text-align: right;
+}
+
+.misheel-xo-wrapper {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.xo-iframe {
+    width: min(92%, 680px);
+    height: min(88%, 560px);
+    border: 3px solid #ff9bc3;
+    border-radius: 10px;
+    background: #292044;
+}

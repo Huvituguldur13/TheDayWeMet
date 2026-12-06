@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Day We Met</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         WINDOWS STARTUP
+    ====================================== -->
+
+    <div id="boot-screen">
+
+        <div class="windows-logo">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <p>Эхэлж байна...</p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         DESKTOP
+    ====================================== -->
+
+    <div id="desktop-screen" class="hidden">
+
+        <div class="icon-col">
+
+            <div class="desktop-icon fake">
+                <span class="emo">🖥️</span>
+                <span class="label">Миний компьютер</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📂</span>
+                <span class="label">Миний баримтууд</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🗑️</span>
+                <span class="label">Хогийн сав</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🌐</span>
+                <span class="label">Internet Explorer</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🎧</span>
+                <span class="label">Audacity</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📁</span>
+                <span class="label">Шинэ хавтас</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🎨</span>
+                <span class="label">Paint</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">💣</span>
+                <span class="label">Minesweeper</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📷</span>
+                <span class="label">Вэб камер</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📀</span>
+                <span class="label">Видео тоглуулагч</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📄</span>
+                <span class="label">Microsoft Word</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📝</span>
+                <span class="label">Notepad</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🧮</span>
+                <span class="label">Calculator</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🎵</span>
+                <span class="label">Windows Media Player</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📅</span>
+                <span class="label">Calendar</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">⚙️</span>
+                <span class="label">Settings</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">🎮</span>
+                <span class="label">Games</span>
+            </div>
+
+            <div class="desktop-icon fake">
+                <span class="emo">📧</span>
+                <span class="label">Outlook Express</span>
+            </div>
+
+        </div>
+
+
+        <!-- THE DAY WE MET ICON -->
+
+        <div
+            class="special-game-icon"
+            id="gameIcon"
+            tabindex="0"
+            role="button"
+            aria-label="Open The Day We Met"
+        >
+
+            <img data-img="game-icon.jpg" alt="The Day We Met">
+
+            <span>The Day We Met</span>
+
+        </div>
+
+
+        <!-- TASKBAR -->
+
+        <div class="taskbar">
+
+            <div class="start-menu" role="button" tabindex="0" aria-label="Start Menu">
+
+                <img data-img="start-button.png" alt="Start">
+
+                <span>Эхлэх</span>
+
+            </div>
+
+            <div class="taskbar-time" id="clock">
+                12:00
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CHARACTER SELECTION
+    ====================================== -->
+
+    <div id="character-screen" class="hidden">
+
+        <h1>ТОГЛОГЧИЙГ СОНГОНО УУ</h1>
+
+        <p>Адал явдлаа эхлэхийн тулд дүрээ сонгоорой!</p>
+
+        <div
+            class="character-list"
+            id="characterList"
+        ></div>
+
+        <div class="character-buttons">
+
+            <button
+                type="button"
+                id="characterBackButton"
+                class="retro-btn back"
+            >
+                BACK
+            </button>
+
+            <button
+                type="button"
+                id="characterSelectButton"
+                class="retro-btn select"
+                disabled
+            >
+                SELECT
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         STORY SCREEN
+    ====================================== -->
+
+    <div id="story-screen" class="hidden">
+
+        <img
+            id="sceneBackground"
+            alt="Story background"
+        >
+
+        <!-- SELECTED CHARACTER -->
+
+        <img
+            id="storyCharacter"
+            alt="Selected Character"
+        >
+
+        <!-- KNOCKING TEXT -->
+
+        <div id="knockText" class="knock-text hidden">
+            ТОГ! ТОГ!
+        </div>
+
+        <!-- STORY CAPTION -->
+
+        <div
+            class="story-caption"
+            id="storyCaption"
+        >
+            2-р байр
+        </div>
+
+        <!-- DOCTOR CONVERSATION BOX (ДҮР БҮРИЙН ЯРИА) -->
+
+        <div id="dialogue-box" class="dialogue-box hidden">
+            <div id="dialogue-speaker" class="dialogue-speaker">Эмч</div>
+            <p id="dialogue-text" class="dialogue-text"></p>
+            <button type="button" id="dialogueNextButton" class="dialogue-next-btn">
+                Яриа үргэлжлүүлэх →
+            </button>
+        </div>
+
+        <!-- MINI CHALLENGE BOX (БЯЦХАН ТОГЛООМ / СОРИЛ) -->
+
+        <div id="mini-game-box" class="mini-game-box hidden">
+            <div id="mini-game-title" class="mini-game-title">Бяцхан сорил</div>
+            <p id="mini-game-prompt" class="mini-game-prompt"></p>
+            <div id="mini-game-options" class="mini-game-options"></div>
+            <p id="mini-game-status" class="mini-game-status"></p>
+        </div>
+
+        <!-- NEXT BUTTON -->
+
+        <button
+            type="button"
+            id="storyNextButton"
+            class="hidden"
+        >
+            Үргэлжлүүлэх →
+        </button>
+
+    </div>
+
+
+    <!-- =====================================
+         HEART KEEPER GAME
+    ====================================== -->
+
+    <div
+        id="heart-keeper-screen"
+        class="hidden"
+    ></div>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script src="games/heart_keeper.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
