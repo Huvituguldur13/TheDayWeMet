@@ -457,15 +457,53 @@ if (storyNextButton) {
 
             return;
         }
+        if (player.name === "Hvslen") {
+
+            localStorage.setItem("selectedDoctor", JSON.stringify(player));
+
+            window.location.href = "memories/hvslen/hvslen.html";
+
+            return;
+        }
+        if (player.name === "Zoloo") {
+
+            localStorage.setItem("selectedDoctor", JSON.stringify(player));
+
+            window.location.href = "memories/zoloo/zoloo.html";
+
+            return;
+        }
 
         // Mungundul-ийн тоглоом
-        if (player.name === "Mungundul") {
+       if (player.name === "Mungundul") {
 
-            show("heart-keeper-screen");
+            localStorage.setItem("selectedDoctor", JSON.stringify(player));
 
-            if (typeof window.openHeartKeeper === "function") {
-                window.openHeartKeeper();
-            }
+            window.location.href = "memories/mungundul/mungundul.html";
+
+            return;
+        }
+        if (player.name === "Tuuguu") {
+
+            localStorage.setItem("selectedDoctor", JSON.stringify(player));
+
+            window.location.href = "memories/tuuguu/tuuguu.html";
+
+            return;
+        }
+        if (player.name === "Muuluu") {
+
+            localStorage.setItem("selectedDoctor", JSON.stringify(player));
+
+            window.location.href = "memories/muuluu/muuluu.html";
+
+            return;
+        }
+        if (player.name === "Doogii") {
+
+            localStorage.setItem("selectedDoctor", JSON.stringify(player));
+
+            window.location.href = "memories/doogii/doogii.html";
 
             return;
         }

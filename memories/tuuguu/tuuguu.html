@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuuguu - Түүх</title>
+    <link rel="stylesheet" href="tuuguu.css">
+</head>
+<body>
+    <div id="tuuguu-story-screen">
+        <img id="tuuguuRoomBg" alt="Tuuguu Room">
+
+        <div id="tuuguu-dialogue-box" class="tuuguu-dialogue-box">
+            <div id="tuuguu-speaker" class="tuuguu-speaker"></div>
+            <p id="tuuguu-text" class="tuuguu-text"></p>
+            <button type="button" id="tuuguuNextLineBtn" class="tuuguu-btn">Дараагийн үг →</button>
+        </div>
+
+        <!-- Minesweeper-ийг tuuguu.js энд байгуулна -->
+        <div id="tuuguu-puzzle-wrapper" class="tuuguu-puzzle-wrapper hidden"></div>
+    </div>
+    <script src="../../bgm.js" data-src="../../image_folder/Main%20BGM%20-%20Pany%20Pang%20Cake%20Decorating%20music%20extended.mp3"></script>
+    <script src="tuuguu.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #tuuguu-story-screen {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif; background: #111;
+}
+.hidden { display: none !important; }
+
+#tuuguuRoomBg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; z-index: 1;
+}
+
+.tuuguu-dialogue-box {
+    position: absolute; z-index: 5; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 720px); padding: 18px 22px;
+    background: rgba(18, 16, 34, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 8px;
+    color: #fff; cursor: pointer; user-select: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+.tuuguu-dialogue-box:hover { border-color: #9bcaff; background: rgba(24, 22, 46, 0.96); }
+.tuuguu-speaker { font-size: 14px; font-weight: bold; color: #ffd1e7; margin-bottom: 8px; }
+.tuuguu-text { font-size: 19px; line-height: 1.5; margin-bottom: 8px; }
+.tuuguu-btn {
+    display: block; margin-left: auto; padding: 4px 10px; font-size: 12px;
+    color: #9bcaff; background: transparent;
+    border: 1px solid rgba(155, 202, 255, 0.5); border-radius: 4px; cursor: pointer;
+}
+
+/* ---------- Puzzle давхарга ---------- */
+.tuuguu-puzzle-wrapper {
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; justify-content: center; align-items: center;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Windows 98 загвар ---------- */
+.w98 {
+    width: min(92%, 400px); padding: 3px; background: #c0c0c0;
+    border-top: 2px solid #fff; border-left: 2px solid #fff;
+    border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+    box-shadow: 2px 2px 0 #000, 6px 8px 20px rgba(0, 0, 0, 0.55);
+    font-family: "MS Sans Serif", Tahoma, Arial, sans-serif;
+    color: #000; text-align: center;
+}
+.w98-title {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 6px; font-size: 12px; font-weight: bold; color: #fff;
+    background: linear-gradient(90deg, #000080, #1084d0); user-select: none;
+}
+.w98-body { padding: 10px; }
+.w98-inset {
+    background: #dfdfdf;
+    border-top: 2px solid #808080; border-left: 2px solid #808080;
+    border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+}
+.w98-btn {
+    padding: 6px 14px; font-size: 12px; font-weight: bold; color: #000; background: #c0c0c0;
+    border-top: 2px solid #fff; border-left: 2px solid #fff;
+    border-right: 2px solid #404040; border-bottom: 2px solid #404040; cursor: pointer;
+}
+.w98-btn:active { border-color: #404040 #fff #fff #404040; }
+.w98-btn.on { background: #a8c8ff; border-color: #404040 #fff #fff #404040; }
+.w98-btn.small { width: 16px; height: 14px; padding: 0; line-height: 11px; border-width: 1px; }
+.w98-status {
+    min-height: 30px; padding: 6px 8px; margin-top: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: bold;
+}
+
+/* ---------- Minesweeper 8x14 ---------- */
+#ms-panel { width: fit-content; max-width: 96%; }
+.ms-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ms-counter {
+    min-width: 62px; padding: 4px 8px; font: bold 18px "Courier New", monospace;
+    color: #f22; background: #000;
+    border-top: 2px solid #808080; border-left: 2px solid #808080;
+    border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+}
+.ms-board {
+    --cell: clamp(22px, calc((100vh - 300px) / 14), 38px);
+    display: grid; grid-template-columns: repeat(8, var(--cell));
+    grid-auto-rows: var(--cell); gap: 0; width: max-content; margin: 0 auto;
+    border-top: 3px solid #808080; border-left: 3px solid #808080;
+    border-right: 3px solid #fff; border-bottom: 3px solid #fff;
+    touch-action: manipulation;
+}
+.ms-cell {
+    width: var(--cell); height: var(--cell); padding: 0;
+    font: bold calc(var(--cell) * 0.55) "Courier New", monospace;
+    line-height: 1; background: #c0c0c0; cursor: pointer;
+    border-top: 3px solid #fff; border-left: 3px solid #fff;
+    border-right: 3px solid #808080; border-bottom: 3px solid #808080;
+}
+.ms-cell:active:not(.open) { border-width: 3px; border-color: #808080; }
+.ms-cell.open {
+    cursor: default; background: #d4d4d4; border: 1px solid #808080;
+}
+.ms-cell.mine { background: #d4d4d4; }
+.ms-cell.boom { background: #ff4a4a; }
+.ms-cell.wrong { background: #ffd0d0; }
+.ms-cell.n1 { color: #0000ff; } .ms-cell.n2 { color: #008000; }
+.ms-cell.n3 { color: #ff0000; } .ms-cell.n4 { color: #000080; }
+.ms-cell.n5 { color: #800000; } .ms-cell.n6 { color: #008080; }
+.ms-cell.n7 { color: #000; }    .ms-cell.n8 { color: #808080; }
+
+/* ---------- Ялалтын давхарга ---------- */
+.victory-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; justify-content: center; align-items: center; padding: 20px;
+    background: rgba(0, 0, 0, 0.58); opacity: 0; transition: opacity 0.4s ease; overflow: hidden;
+}
+.victory-overlay canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.victory-overlay .w98 { position: relative; z-index: 2; width: min(92%, 440px); }
+.victory-gif { width: 132px; height: 132px; margin: 0 auto 12px; padding: 6px; background: #fff; }
+.victory-gif img { width: 100%; height: 100%; object-fit: contain; }
+.victory-title { font-size: 16px; font-weight: bold; color: #000080; line-height: 1.4; margin-bottom: 12px; }

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hvslen - Түүх</title>
+    <link rel="stylesheet" href="hvslen.css">
+</head>
+<body>
+    <div id="hvslen-story-screen">
+        <img id="hvslenRoomBg" alt="Hvslen Room">
+
+        <div id="hvslen-dialogue-box" class="hvslen-dialogue-box">
+            <div id="hvslen-speaker" class="hvslen-speaker"></div>
+            <p id="hvslen-text" class="hvslen-text"></p>
+            <button type="button" id="hvslenNextLineBtn" class="hvslen-btn">
+                Дараагийн үг →
+            </button>
+        </div>
+
+        <!-- Klotski puzzle-ийг hvslen.js энд байгуулна -->
+        <div id="hvslen-puzzle-wrapper" class="hvslen-puzzle-wrapper hidden"></div>
+    </div>
+    <script src="../../bgm.js" data-src="../../image_folder/Main%20BGM%20-%20Pany%20Pang%20Cake%20Decorating%20music%20extended.mp3"></script>
+    <script src="hvslen.js"></script>
+</body>
+</html>

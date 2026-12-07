@@ -1,0 +1,160 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #doogii-story-screen {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif; background: #111;
+}
+.hidden { display: none !important; }
+
+#doogiiRoomBg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; z-index: 1;
+}
+
+.doogii-dialogue-box {
+    position: absolute; z-index: 5; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 720px); padding: 18px 22px;
+    background: rgba(18, 16, 34, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 8px;
+    color: #fff; cursor: pointer; user-select: none;
+    transition: border-color 0.2s, background 0.2s;
+}
+.doogii-dialogue-box:hover { border-color: #9bcaff; background: rgba(24, 22, 46, 0.96); }
+.doogii-speaker { font-size: 14px; font-weight: bold; color: #ffd1e7; margin-bottom: 8px; }
+.doogii-text { font-size: 19px; line-height: 1.5; margin-bottom: 8px; }
+.doogii-btn {
+    display: block; margin-left: auto; padding: 4px 10px; font-size: 12px;
+    color: #9bcaff; background: transparent;
+    border: 1px solid rgba(155, 202, 255, 0.5); border-radius: 4px; cursor: pointer;
+}
+
+/* ---------- Puzzle давхарга ---------- */
+.doogii-puzzle-wrapper {
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; justify-content: center; align-items: center;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Windows 98 загвар ---------- */
+.w98 {
+    width: min(92%, 400px); padding: 3px; background: #c0c0c0;
+    border-top: 2px solid #fff; border-left: 2px solid #fff;
+    border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+    box-shadow: 2px 2px 0 #000, 6px 8px 20px rgba(0, 0, 0, 0.55);
+    font-family: "MS Sans Serif", Tahoma, Arial, sans-serif;
+    color: #000; text-align: center;
+}
+.w98-title {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 6px; font-size: 12px; font-weight: bold; color: #fff;
+    background: linear-gradient(90deg, #000080, #1084d0); user-select: none;
+}
+.w98-body { padding: 10px; }
+.w98-inset {
+    background: #dfdfdf;
+    border-top: 2px solid #808080; border-left: 2px solid #808080;
+    border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+}
+.w98-btn {
+    padding: 6px 14px; font-size: 12px; font-weight: bold; color: #000; background: #c0c0c0;
+    border-top: 2px solid #fff; border-left: 2px solid #fff;
+    border-right: 2px solid #404040; border-bottom: 2px solid #404040; cursor: pointer;
+}
+.w98-btn:active { border-color: #404040 #fff #fff #404040; }
+.w98-btn.on { background: #a8c8ff; border-color: #404040 #fff #fff #404040; }
+.w98-btn.small { width: 16px; height: 14px; padding: 0; line-height: 11px; border-width: 1px; }
+.w98-status {
+    min-height: 30px; padding: 6px 8px; margin-top: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: bold;
+}
+
+/* ---------- Ялалтын давхарга ---------- */
+.victory-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; justify-content: center; align-items: center; padding: 20px;
+    background: rgba(0, 0, 0, 0.58); opacity: 0; transition: opacity 0.4s ease; overflow: hidden;
+}
+.victory-overlay canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.victory-overlay .w98 { position: relative; z-index: 2; width: min(92%, 440px); }
+.victory-gif { width: 132px; height: 132px; margin: 0 auto 12px; padding: 6px; background: #fff; }
+.victory-gif img { width: 100%; height: 100%; object-fit: contain; }
+.victory-title { font-size: 16px; font-weight: bold; color: #000080; line-height: 1.4; margin-bottom: 12px; }
+
+/* ---------- Залуу сонгох ---------- */
+.choice-panel { width: min(96%, 720px); }
+.choice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.guy-card {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px;
+    font-family: inherit; color: #000; text-align: center; background: #c0c0c0; cursor: pointer;
+    border-top: 2px solid #fff; border-left: 2px solid #fff;
+    border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+}
+.guy-card:hover { background: #d8e4ff; }
+.guy-card:active { border-color: #404040 #fff #fff #404040; }
+.guy-face {
+    width: 100%; aspect-ratio: 1 / 1; max-width: 140px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff;
+}
+.guy-face img { display: none; width: 100%; height: 100%; object-fit: cover; }
+.guy-emoji { font-size: 52px; }
+.guy-name { font-size: 14px; font-weight: bold; color: #000080; }
+.guy-look { font-size: 11px; color: #333; line-height: 1.3; }
+.guy-card ul { list-style: none; width: 100%; text-align: left; font-size: 11px; line-height: 1.5; }
+.guy-card li { color: #0a6b0a; }
+.guy-card li.con { color: #a01010; }
+@media (max-width: 560px) {
+    .choice-list { grid-template-columns: 1fr; }
+    .guy-card { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; }
+    .guy-face { width: 70px; max-width: 70px; }
+    .guy-emoji { font-size: 34px; }
+    .guy-card ul { width: auto; flex: 1 1 100%; }
+    #choice-list { max-height: 62vh; overflow-y: auto; }
+}
+
+/* ---------- Харилцааны дүн ---------- */
+.reveal-panel { width: min(96%, 560px); text-align: left; }
+.reveal-head { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.reveal-head .guy-face { flex: 0 0 96px; max-width: 96px; }
+.reveal-char { font-size: 12px; line-height: 1.5; }
+.stat-row { display: grid; grid-template-columns: 120px 1fr 40px; gap: 6px; align-items: center; font-size: 12px; margin-bottom: 5px; }
+.stat-row b { text-align: right; }
+.stat-row.sat { margin-top: 8px; font-weight: bold; color: #000080; grid-template-columns: 120px 1fr 40px; }
+.bar { height: 14px; padding: 1px; }
+.bar i { display: block; height: 100%; width: 0; background: #000080; transition: width 0.9s ease; }
+.bar i.sat-fill { background: #d6336c; }
+@media (max-width: 560px) { .stat-row, .stat-row.sat { grid-template-columns: 90px 1fr 36px; } }
+
+/* ---------- Залуугийн дүр (болзооны үеэр) ---------- */
+.doogii-guy-sprite {
+    position: absolute; z-index: 4; left: 50%; transform: translateX(-50%);
+    bottom: clamp(150px, 26vh, 230px); width: min(60vw, 230px); height: min(34vh, 280px);
+    display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+.doogii-guy-sprite img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sprite-emoji { font-size: min(22vh, 130px); line-height: 1; }
+
+/* Дүнгийн цонх жижиг дэлгэцэнд гүйлгэгддэг болгоно */
+#doogii-reveal-wrapper { overflow-y: auto; align-items: flex-start; padding: 10px; }
+#doogii-reveal-wrapper .reveal-panel { margin: auto; }
+
+/* ---------- Төрсөн өдрийн торт ---------- */
+.cake-wrap {
+    position: relative; height: 140px; margin-bottom: 8px;
+    display: flex; align-items: flex-end; justify-content: center;
+    animation: cakeRise 1.4s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+.cake-emoji { font-size: 110px; line-height: 1; animation: cakeBob 1.6s ease-in-out 1.4s infinite; }
+.cake-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; animation: cakeBob 1.6s ease-in-out 1.4s infinite; }
+.cake-spark { position: absolute; font-size: 26px; animation: sparkle 1.2s ease-in-out infinite; }
+.cake-spark.s1 { left: 18%; top: 8px; }
+.cake-spark.s2 { right: 18%; top: 20px; animation-delay: .4s; }
+.cake-spark.s3 { right: 30%; top: -4px; animation-delay: .8s; }
+.bday-title { animation: fadeUp .8s ease 1.2s both; }
+.bday-wish { animation: fadeUp .8s ease 1.8s both; font-weight: normal; line-height: 1.4; }
+@keyframes cakeRise { from { transform: translateY(140px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cakeBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes sparkle { 0%, 100% { transform: scale(.7); opacity: .4; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes fadeUp { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }

@@ -1,0 +1,820 @@
+/* ===============================
+   GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#huvia-story-screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #111;
+}
+
+#huvia-story-screen {
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===============================
+   BACKGROUND
+================================ */
+
+#huviaRoomBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+/* ===============================
+   DIALOGUE
+================================ */
+
+.huvia-dialogue-box {
+    position: absolute;
+    z-index: 5;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 720px);
+    padding: 18px 22px;
+    background: rgba(18, 16, 34, 0.94);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+.huvia-speaker {
+    color: #ffd1e7;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.huvia-text {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.huvia-btn {
+    padding: 8px 16px;
+    background: #292044;
+    border: 1px solid #ff9bc3;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===============================
+   GAME WINDOW (Windows classic)
+================================ */
+
+#huvia-guitar-game {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: min(96%, 1050px);
+    max-height: calc(100% - 24px);
+    overflow-y: auto;
+}
+
+.huvia-guitar-panel {
+    background: #c0c0c0;
+    border: 2px solid #333;
+    box-shadow: 3px 3px 0 #555;
+    overflow: hidden;
+    color: #111;
+}
+
+.huvia-xp-titlebar {
+    height: 25px;
+    padding: 0 5px 0 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, #07518e, #168bd0);
+    border-bottom: 1px solid #555;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.huvia-xp-window-buttons {
+    display: flex;
+    gap: 3px;
+}
+
+.huvia-xp-window-buttons span {
+    width: 18px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c0c0c0;
+    color: #111;
+    font-size: 12px;
+    line-height: 12px;
+    border: 1px solid white;
+    border-right-color: #555;
+    border-bottom-color: #555;
+}
+
+/* ===============================
+   TABS
+================================ */
+
+.huvia-xp-tabs {
+    display: flex;
+    gap: 3px;
+    padding: 6px 8px 0;
+    background: #c0c0c0;
+}
+
+.huvia-xp-tab {
+    padding: 6px 17px;
+    background: #c0c0c0;
+    color: #111;
+    font-family: Tahoma, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid white;
+    border-right-color: #555;
+    border-bottom-color: #555;
+    border-radius: 0;
+}
+
+.huvia-xp-tab.active {
+    background: #e0e0e0;
+    border-bottom-color: #e0e0e0;
+    font-weight: bold;
+}
+
+/* ===============================
+   LAYOUT
+================================ */
+
+.huvia-game-layout {
+    margin: 0 7px 7px;
+    padding: 10px;
+    background: #c0c0c0;
+    border: 2px solid white;
+    border-right-color: #555;
+    border-bottom-color: #555;
+}
+
+.huvia-game-layout[data-active-tab="guitar"] #huvia-chord-tab {
+    display: none;
+}
+
+.huvia-game-layout[data-active-tab="chords"] #huvia-guitar-tab {
+    display: none;
+}
+
+.huvia-guitar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 8px;
+}
+
+.huvia-guitar-heading h2 {
+    color: #000;
+    font-size: 18px;
+}
+
+.huvia-game-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 13px;
+    color: #111;
+}
+
+.huvia-game-info b {
+    color: #b0125a;
+}
+
+/* ===============================
+   CONTROLS
+================================ */
+
+.huvia-guitar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.huvia-guitar-controls button,
+.huvia-game-result button {
+    padding: 6px 12px;
+    background: #e9e7f5;
+    color: #353052;
+    border: 2px outset white;
+    font-family: Tahoma, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.huvia-guitar-controls button:active,
+.huvia-game-result button:active {
+    border-style: inset;
+}
+
+.huvia-guitar-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===============================
+   CURRENT CHORD
+================================ */
+
+.huvia-current-chord {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 8px 13px;
+    border-radius: 7px;
+    background: #1b1426;
+    border: 1px solid rgba(255, 155, 195, 0.5);
+}
+
+#huvia-chord-name {
+    color: #ffacd0;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+#huvia-chord-key {
+    color: #fff;
+    font-size: 14px;
+}
+
+/* ===============================
+   FRETBOARD
+================================ */
+
+.huvia-fretboard {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    border: 7px solid #382419;
+    border-radius: 10px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.035) 25px,
+            rgba(0, 0, 0, 0.12) 50px
+        ),
+        linear-gradient(180deg, #69432e, #382116 50%, #70472e);
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.8),
+        0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.huvia-fretboard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        rgba(255, 255, 255, 0.025) 2px,
+        transparent 5px,
+        rgba(0, 0, 0, 0.08) 8px
+    );
+}
+
+.huvia-countdown {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffd1e7;
+    font-size: 84px;
+    font-weight: bold;
+    text-shadow: 0 0 18px #ff8dbd;
+}
+
+.huvia-fret-lines {
+    position: absolute;
+    z-index: 2;
+    left: 8%;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    opacity: 0.85;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent calc(11.5% - 2px),
+        #777 calc(11.5% - 1px),
+        #eee 11.5%,
+        #777 calc(11.5% + 1px),
+        transparent calc(11.5% + 3px)
+    );
+}
+
+.huvia-strings {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 12px 0;
+    pointer-events: none;
+}
+
+.huvia-string {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #8e8879, #fff8df, #c4b99d, #fff);
+    box-shadow: 0 1px 2px #000, 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.huvia-string:nth-child(1) { height: 1.5px; }
+.huvia-string:nth-child(2) { height: 1.7px; }
+.huvia-string:nth-child(3) { height: 2px; }
+.huvia-string:nth-child(4) { height: 2.3px; }
+.huvia-string:nth-child(5) { height: 2.7px; }
+.huvia-string:nth-child(6) { height: 3px; }
+
+.huvia-hit-line {
+    position: absolute;
+    z-index: 7;
+    left: 18%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #ff8dbd;
+    box-shadow: 0 0 5px white, 0 0 12px #ff8dbd, 0 0 20px #ff8dbd;
+    pointer-events: none;
+}
+
+/* ===============================
+   FINGER POSITIONS
+================================ */
+
+#huvia-finger-positions {
+    position: absolute;
+    z-index: 6;
+    inset: 0;
+    pointer-events: none;
+}
+
+.huvia-finger-dot {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    border: 2px solid white;
+    border-radius: 50%;
+    background: #ff8fbd;
+    color: #28182d;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 0 7px rgba(255, 143, 189, 0.9);
+}
+
+/* ===============================
+   MOVING CHORD NOTES
+================================ */
+
+#huvia-notes {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.huvia-moving-chord {
+    position: absolute;
+    left: 100%;
+    width: 65px;
+    height: 27px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 2px solid #fff;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #ffe1ed, #ff91bb);
+    color: #28182d;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 0 8px #ff9bc3, 0 0 16px rgba(255, 155, 195, 0.6);
+    transition: opacity 0.35s;
+}
+
+.huvia-moving-chord.hit {
+    background: linear-gradient(135deg, #e3ffe6, #4cd964);
+    box-shadow: 0 0 12px #4cd964;
+    opacity: 0;
+}
+
+.huvia-moving-chord.missed {
+    background: linear-gradient(135deg, #ddd, #888);
+    box-shadow: none;
+    opacity: 0.35;
+}
+
+.huvia-note-name {
+    white-space: nowrap;
+}
+
+.huvia-note-key {
+    background: white;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* ===============================
+   FEEDBACK
+================================ */
+
+#huvia-feedback {
+    min-height: 24px;
+    margin-top: 10px;
+    color: #0b3d91;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ===============================
+   CHORDS TAB
+================================ */
+
+.huvia-chord-tab {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 9px;
+    background: rgba(12, 10, 22, 0.98);
+    border: 1px solid rgba(255, 172, 208, 0.65);
+}
+
+.huvia-chord-tab-heading {
+    color: #ffd1e7;
+    margin-bottom: 8px;
+}
+
+.huvia-chord-tab-current {
+    color: #ffacd0;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.huvia-chord-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.huvia-chord-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 5px 3px;
+    color: white;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.huvia-chord-card:hover,
+.huvia-chord-card.selected {
+    border-color: #ff9bc3;
+    background: rgba(255, 155, 195, 0.18);
+}
+
+.huvia-chord-card-name {
+    color: #ffd1e7;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.huvia-chord-diagram {
+    display: block;
+    width: 76px;
+    height: 73px;
+    overflow: visible;
+}
+
+.huvia-diagram-string { stroke: #e9dfd0; stroke-width: 1; }
+.huvia-diagram-fret   { stroke: #9d9d9d; stroke-width: 1.5; }
+.huvia-diagram-dot    { fill: #ff9bc3; stroke: white; stroke-width: 0.8; }
+.huvia-diagram-finger { fill: #29172a; font-size: 7px; font-weight: bold; }
+.huvia-diagram-open   { fill: none; stroke: #fff; stroke-width: 1.5; }
+.huvia-diagram-muted  { fill: #ffb6d4; font-size: 12px; font-weight: bold; }
+
+/* ===============================
+   RESULT
+================================ */
+
+.huvia-game-result {
+    padding: 25px;
+    text-align: center;
+    color: white;
+    background: rgba(22, 17, 32, 0.96);
+    border: 3px solid #ff9bc3;
+    border-radius: 12px;
+}
+
+.huvia-game-result h2 {
+    color: #ffd1e7;
+    margin-bottom: 15px;
+}
+
+.huvia-game-result p {
+    margin: 8px;
+}
+
+.huvia-game-result h3 {
+    color: #ff9bc3;
+    margin: 15px 0;
+}
+
+.huvia-record-output {
+    width: 100%;
+    margin: 10px 0 14px;
+    padding: 8px;
+    background: #111;
+    color: #9bff9b;
+    border: 1px solid #ff9bc3;
+    font-family: monospace;
+    font-size: 12px;
+    resize: vertical;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 760px) {
+    .huvia-chord-tab {
+        max-height: 190px;
+    }
+
+    .huvia-chord-diagram {
+        width: 62px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 650px) {
+    #huvia-guitar-game {
+        width: 99%;
+        bottom: 5px;
+    }
+
+    .huvia-guitar-heading h2 {
+        font-size: 14px;
+    }
+
+    .huvia-game-info {
+        gap: 9px;
+        font-size: 11px;
+    }
+
+    .huvia-fretboard {
+        height: 165px;
+    }
+
+    .huvia-current-chord {
+        padding: 6px 9px;
+    }
+
+    #huvia-chord-name {
+        font-size: 19px;
+    }
+
+    #huvia-chord-key {
+        font-size: 12px;
+    }
+
+    .huvia-moving-chord {
+        width: 54px;
+        height: 23px;
+        font-size: 10px;
+    }
+
+    #huvia-feedback {
+        font-size: 12px;
+    }
+
+    .huvia-countdown {
+        font-size: 56px;
+    }
+}
+
+/* ===============================
+   LYRICS WINDOW (дууны үг, 4 мөр)
+================================ */
+
+.huvia-lyrics-window {
+    position: absolute;
+    z-index: 8;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 560px);
+    background: #c0c0c0;
+    border: 2px solid #333;
+    box-shadow: 3px 3px 0 #555;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.huvia-lyrics-titlebar {
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+#huvia-lyrics-close {
+    cursor: pointer;
+}
+
+.huvia-lyrics-body {
+    margin: 6px;
+    padding: 6px;
+    min-height: 150px;
+    background: #fff;
+    border: 2px inset #fff;
+}
+
+.huvia-lyric-line {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 3px;
+    color: #666;
+    font-size: 17px;
+    line-height: 1.3;
+    transition: background 0.15s, color 0.15s;
+}
+
+.huvia-lyric-line.past {
+    color: #aaa;
+}
+
+.huvia-lyric-line.current {
+    background: #ffe1ed;
+    color: #28182d;
+    font-weight: bold;
+}
+
+.huvia-lyric-chords {
+    flex: 0 0 76px;
+    color: #b0125a;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.huvia-lyrics-page {
+    padding: 0 10px 5px;
+    text-align: right;
+    font-size: 11px;
+    color: #333;
+}
+
+@media (max-width: 650px) {
+    .huvia-lyric-line {
+        font-size: 14px;
+        padding: 4px 6px;
+        gap: 8px;
+    }
+
+    .huvia-lyric-chords {
+        flex-basis: 54px;
+        font-size: 10px;
+    }
+
+    .huvia-lyrics-body {
+        min-height: 120px;
+    }
+}
+
+/* ===============================
+   VICTORY (салют + GIF)
+================================ */
+
+.huvia-victory-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.58);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    overflow: hidden;
+}
+
+.huvia-victory-overlay.show {
+    opacity: 1;
+}
+
+.huvia-fireworks-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.huvia-victory-window {
+    position: relative;
+    z-index: 2;
+    width: min(92%, 440px);
+    background: #c0c0c0;
+    border: 2px solid #333;
+    box-shadow: 3px 3px 0 #000, 8px 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+.huvia-victory-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+}
+
+.huvia-victory-gif-frame {
+    width: 132px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: #fff;
+    border: 2px inset #fff;
+}
+
+.huvia-victory-gif-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.huvia-victory-title {
+    color: #000080;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.huvia-victory-status {
+    width: 100%;
+    padding: 6px 8px;
+    background: #dfdfdf;
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    border: 2px inset #fff;
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mungundul - Түүх</title>
+    <link rel="stylesheet" href="mungundul.css">
+</head>
+<body>
+    <div id="mungundul-story-screen">
+        <img id="mungundulRoomBg" alt="Mungundul Room">
+
+        <div id="mungundul-dialogue-box" class="mungundul-dialogue-box">
+            <div id="mungundul-speaker" class="mungundul-speaker"></div>
+            <p id="mungundul-text" class="mungundul-text"></p>
+            <button type="button" id="mungundulNextLineBtn" class="mungundul-btn">
+                Дараагийн үг →
+            </button>
+        </div>
+
+        <!-- Puzzle puzzle-ийг mungundul.js энд байгуулна -->
+        <div id="mungundul-puzzle-wrapper" class="mungundul-puzzle-wrapper hidden"></div>
+    </div>
+    <script src="../../bgm.js" data-src="../../image_folder/Main%20BGM%20-%20Pany%20Pang%20Cake%20Decorating%20music%20extended.mp3"></script>
+    <script src="mungundul.js"></script>
+</body>
+</html>

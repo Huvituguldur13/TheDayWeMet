@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoloo - Түүх</title>
+    <link rel="stylesheet" href="zoloo.css">
+</head>
+<body>
+    <div id="zoloo-story-screen">
+        <img id="zolooRoomBg" alt="Zoloo Room">
+
+        <div id="zoloo-dialogue-box" class="zoloo-dialogue-box">
+            <div id="zoloo-speaker" class="zoloo-speaker"></div>
+            <p id="zoloo-text" class="zoloo-text"></p>
+            <button type="button" id="zolooNextLineBtn" class="zoloo-btn">
+                Дараагийн үг →
+            </button>
+        </div>
+
+        <!-- Memory memory-ийг zoloo.js энд байгуулна -->
+        <div id="zoloo-memory-wrapper" class="zoloo-memory-wrapper hidden"></div>
+    </div>
+    <script src="../../bgm.js" data-src="../../image_folder/Main%20BGM%20-%20Pany%20Pang%20Cake%20Decorating%20music%20extended.mp3"></script>
+    <script src="zoloo.js"></script>
+</body>
+</html>

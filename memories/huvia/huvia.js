@@ -37,17 +37,17 @@ const HUVIA_PASS_SCORE = 4000;
 // Дараагийн дүр (misheel.js-ийн NEXT_CHARACTER_ENHJIN-тэй ижил бүтэцтэй).
 // ЭНД дараагийн дүрийнхээ нэр, зургийг бичнэ.
 const NEXT_CHARACTER = {
-    name: "NextCharacter",
-    img: "",
-    roomImg: ""
+    name: "Hvslen",
+    img: "hvslen.gif",
+    roomImg: "hvslen_shiree.jpeg"
 };
 
 // Салютын дараа очих хуудас (misheel.js-тэй ижил үндсэн хуудас)
-const HUVIA_NEXT_URL = "../misheel/misheel.html";
+const HUVIA_NEXT_URL = "../hvslen/hvslen.html";
 
 // Баярын GIF-ийн нэрс (image_folder дотор байгаа). Олдохгүй бол pixel дүр гарна.
 const HUVIA_VICTORY_GIF_NAMES = [
-    "misheel.gif",
+    "huvia.gif",
     "file_000000006c608206a2fab851bcf2d0b3.gif",
     "file_000000006c608206a2fab851bcf2d0b3_2.gif",
     "bayar.gif",
